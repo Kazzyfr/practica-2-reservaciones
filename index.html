@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Reservaciones</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="encabezado">
+        <nav class="nav">
+            <h1 class="logo">Practica #1</h1>
+            <ul class="menu">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#reservacion">Reservar</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="inicio" class="hero">
+            <div class="hero-contenido">
+                <h2>Sistema Web de Reservaciones</h2>
+                <p>
+                    Bienvenido al sistema de reservaciones en línea. Desde esta plataforma
+                    puede consultar la información principal del servicio y realizar una
+                    reservación mediante el formulario.
+                </p>
+                <a href="#reservacion" class="boton-principal">Realizar reservación</a>
+            </div>
+        </section>
+
+        <section id="servicios" class="seccion">
+            <h2>Nuestros servicios</h2>
+            <div class="tarjetas">
+                <article class="tarjeta">
+                    <h3>Atención personalizada</h3>
+                    <p>Brindamos atención organizada para cada usuario que realiza su reservación.</p>
+                </article>
+
+                <article class="tarjeta">
+                    <h3>Reservación rápida</h3>
+                    <p>El formulario permite registrar los datos principales de forma sencilla.</p>
+                </article>
+
+                <article class="tarjeta">
+                    <h3>Confirmación inmediata</h3>
+                    <p>Al completar los datos correctamente, el sistema muestra una confirmación en pantalla.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="reservacion" class="seccion formulario-seccion">
+            <div class="formulario-contenedor">
+                <h2>Formulario de reservación</h2>
+                <p class="descripcion-formulario">
+                    Complete todos los campos solicitados. El sistema validará la información antes de simular el envío.
+                </p>
+
+                <form id="formReservacion" novalidate>
+                    <div class="campo">
+                        <label for="nombre">Nombre completo <span>*</span></label>
+                        <input type="text" id="nombre" name="nombre" placeholder="Ejemplo: Juan Pérez">
+                        <small class="mensaje-error" id="errorNombre"></small>
+                    </div>
+
+                    <div class="campo">
+                        <label for="contacto">Contacto <span>*</span></label>
+                        <input type="text" id="contacto" name="contacto" placeholder="Correo o teléfono">
+                        <small class="mensaje-error" id="errorContacto"></small>
+                    </div>
+
+                    <div class="campo">
+                        <label for="fecha">Fecha de reservación <span>*</span></label>
+                        <input type="date" id="fecha" name="fecha">
+                        <small class="mensaje-error" id="errorFecha"></small>
+                    </div>
+
+                    <div class="campo">
+                        <label for="personas">Número de personas <span>*</span></label>
+                        <input type="number" id="personas" name="personas" placeholder="Ejemplo: 2" min="1">
+                        <small class="mensaje-error" id="errorPersonas"></small>
+                    </div>
+
+                    <div class="campo">
+                        <label for="comentarios">Comentarios <span>*</span></label>
+                        <textarea id="comentarios" name="comentarios" rows="4" placeholder="Indique detalles adicionales de la reservación"></textarea>
+                        <small class="mensaje-error" id="errorComentarios"></small>
+                    </div>
+
+                    <button type="submit" class="boton-enviar">Enviar reservación</button>
+                </form>
+
+                <div id="mensajeGeneral" class="mensaje-general" aria-live="polite"></div>
+                <div id="confirmacion" class="confirmacion"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="pie">
+        <p>&copy; 2026 ReservaWeb. Proyecto desarrollado con HTML5, CSS3 y JavaScript puro.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
